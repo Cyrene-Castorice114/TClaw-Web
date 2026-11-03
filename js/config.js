@@ -80,17 +80,6 @@ const SECTIONS = [
     ],
   },
 
-  /* 技能栈 */
-  {
-    title: 'TClawの技能',
-    subtitle: '还不如了解一下了解TClaw都擅长什么呢',
-    type: 'tags',
-    items: [
-      'JavaScript', 'Python', 'C++', 'Servers',
-      'Linux', 'Bash', 'CSS', 'HTML',
-    ],
-  },
-
   /* 友情链接 */
   {
     title: '友情链接',

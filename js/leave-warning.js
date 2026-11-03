@@ -1,11 +1,9 @@
 /* leave-warning.js —— 离开本站确认提示 */
-
 (function () {
   'use strict';
 
   const SITE_HOST = 'tclaw.mengniang.ink';
 
-  /* ---------- 等粒子消失 ---------- */
   function waitParticlesEmpty() {
     return new Promise((resolve) => {
       if (!window.ParticleFX || window.ParticleFX.count === 0) {
@@ -27,7 +25,6 @@
     });
   }
 
-  /* ---------- 弹窗 DOM ---------- */
   function createModal() {
     let modal = document.getElementById('leaveWarning');
     if (modal) return modal;
@@ -50,7 +47,7 @@
         <p class="leave-sub">呜哇...>x< 真...真的要离开这里嘛？外面这么危险...不如多待一会喵...</p>
 
         <div class="leave-url">
-          <span class="leave-url-label">目标网站</span>
+          <span class="leave-url-label">目标网址</span>
           <span class="leave-url-value" id="leaveUrlValue">—</span>
         </div>
 
@@ -85,12 +82,10 @@
 
       const btn = e.currentTarget;
 
-      /* 在按钮上迸射粒子 */
       if (window.ParticleFX && window.ParticleFX.spawnOnRect) {
         window.ParticleFX.spawnOnRect(btn.getBoundingClientRect());
       }
 
-      /* 等粒子全部消失 */
       await waitParticlesEmpty();
 
       close();
@@ -110,15 +105,22 @@
     return modal;
   }
 
+  /* 只展示 协议://域名/路径，去掉查询参数与 hash */
+  function formatDisplayUrl(url) {
+    try {
+      const u = new URL(url, location.href);
+      return u.origin + u.pathname;
+    } catch (e) {
+      return url;
+    }
+  }
+
   let lastFocused = null;
 
   function open(url, blank) {
     const modal = createModal();
 
-    let host = url;
-    try { host = new URL(url).hostname; } catch (e) {}
-
-    modal.querySelector('#leaveUrlValue').textContent = host;
+    modal.querySelector('#leaveUrlValue').textContent = formatDisplayUrl(url);
     modal.dataset.url   = url;
     modal.dataset.blank = blank ? '1' : '0';
 
@@ -140,7 +142,6 @@
     }
   }
 
-  /* ---------- 是否外部链接 ---------- */
   function isExternal(href) {
     if (!href) return false;
     if (href.startsWith('#') || href.startsWith('javascript:')) return false;
@@ -155,7 +156,6 @@
     }
   }
 
-  /* ---------- 拦截点击 ---------- */
   document.addEventListener('click', (e) => {
     if (e.button !== undefined && e.button !== 0) return;
 

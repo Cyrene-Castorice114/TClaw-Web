@@ -14,40 +14,55 @@
 
     await new Promise(r => setTimeout(r, 250));
 
-    /* 切到任务列表模式 */
     LoadState.phase = 'tasks';
 
-    /* 注册背景图任务 */
-    registerTask('__bg__', '加载背景图');
-
-    /* 注册图标任务 */
-    iconQueue.forEach((item, i) => {
-      registerTask('icon_' + i, '加载图标 · ' + item.site.name);
+    /* 背景图 */
+    registerTask('__bg__', '加载背景图', {
+      url: window.innerWidth < 1024 ? 'loliapi.com/acg/pe' : 'loliapi.com/acg/pc',
     });
 
-    /* 全部并行 */
+    /* 图标 */
+    iconQueue.forEach((item, i) => {
+      let host = '';
+      try {
+        if (item.site.url && /^https?:\/\//i.test(item.site.url)) {
+          host = new URL(item.site.url).hostname;
+        }
+      } catch (e) {}
+      registerTask('icon_' + i, '图标 · ' + item.site.name, {
+        url: host || item.site.url || '',
+      });
+    });
+
     const tasks = [];
 
+    /* 背景图完成 */
     tasks.push((async () => {
       await Promise.race([
         window.__bgReady,
         new Promise(r => setTimeout(r, 3000)),
       ]);
-      LoadState.bgResult = window.__bgFallback ? 'fail' : 'success';
-      completeTask('__bg__');
+      const ok = !!window.__bgUrl;
+      LoadState.bgResult = ok ? 'success' : 'fail';
+      completeTask('__bg__', { success: ok });
     })());
 
+    /* 图标逐个完成 */
     iconQueue.forEach((item, i) => {
       tasks.push(
         loadIcon(item.site, item.img, item.initialEl, {
           noFaviconIm: item.noFaviconIm,
-        }).then(() => completeTask('icon_' + i))
+        }).then(() => {
+          const ok = item.img.isConnected && item.img.style.display !== 'none';
+          completeTask('icon_' + i, { success: ok });
+        }).catch(() => {
+          completeTask('icon_' + i, { success: false });
+        })
       );
     });
 
-    await Promise.all(tasks);
+    await Promise.allSettled(tasks);
 
-    /* 全部完成 → 只显示"加载完成" */
     LoadState.phase = 'complete';
     renderLoadingDetail();
 
@@ -55,6 +70,7 @@
 
   })();
 
+  /* 硬超时兜底 */
   setTimeout(() => {
     const el = document.getElementById('loadingScreen');
     if (!el || el.classList.contains('hidden')) return;

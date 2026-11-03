@@ -125,6 +125,7 @@ body {
   grid-template-columns: 1fr 3fr;
   gap: var(--gap);
   padding: var(--pad);
+  padding-bottom: calc(var(--pad) + 36px);
   min-height: 100vh;
   max-width: 1800px;
   margin: 0 auto;
@@ -599,7 +600,7 @@ body {
     padding-left:   max(12px, env(safe-area-inset-left));
     padding-right:  max(12px, env(safe-area-inset-right));
     padding-top:    max(12px, env(safe-area-inset-top));
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 40px);
   }
 
   html, body { overscroll-behavior-y: contain; }
@@ -1031,4 +1032,86 @@ html[data-theme="light"] .bg-view-fab:hover {
                 rgba(255,255,255,.92),
                 rgba(255,255,255,.8)) !important;
   }
+}
+
+/* =========================================================
+   常驻页脚：Made with 🐾 by TClaw
+   ========================================================= */
+.site-footer {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 8900;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 7px 16px;
+  border-radius: 999px;
+
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: rgba(255,255,255,.5);
+
+  pointer-events: none;
+  user-select: none;
+
+  background: linear-gradient(150deg,
+              rgba(255,255,255,.08),
+              rgba(255,255,255,.03));
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.1),
+    0 6px 20px -10px rgba(0,0,0,.5);
+}
+
+.site-footer-text {
+  display: inline-block;
+}
+
+.site-footer strong {
+  font-weight: 700;
+  color: rgba(255,255,255,.72);
+}
+
+html[data-theme="light"] .site-footer {
+  color: rgba(26,29,46,.55);
+  background: linear-gradient(150deg,
+              rgba(255,255,255,.85),
+              rgba(255,255,255,.55));
+  border-color: rgba(0,0,0,.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 6px 20px -10px rgba(0,0,0,.15);
+}
+html[data-theme="light"] .site-footer strong {
+  color: rgba(26,29,46,.8);
+}
+
+@media (max-width: 900px) {
+  .site-footer {
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    padding: 5px 12px;
+    font-size: 10.5px;
+    letter-spacing: .01em;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(20, 22, 32, .78);
+    border-color: rgba(255,255,255,.08);
+  }
+
+  html[data-theme="light"] .site-footer {
+    background: rgba(255,255,255,.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer { transition: none; }
 }

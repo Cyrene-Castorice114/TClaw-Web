@@ -1,0 +1,79 @@
+/* =========================================================
+   cursor.css —— 自定义鼠标指针（仅默认 / 可点击）
+   ---------------------------------------------------------
+   资源目录：assets/mouse/
+   ---------------------------------------------------------
+   ★ 请根据实际文件名修改下面 :root 里的 url。
+
+   .cur 格式自带热点，写成：
+     url('../assets/mouse/xxx.cur'), auto
+
+   .png / .gif / .svg 格式需要手动指定热点（X Y）：
+     url('../assets/mouse/xxx.png') 4 4, auto
+   ========================================================= */
+
+:root {
+  /* ====== 默认指针 ====== */
+  --cursor-default: url('../assets/mouse/link.cur'), auto;
+
+  /* ====== 可点击（链接、按钮） ====== */
+  --cursor-pointer: url('../assets/mouse/pointer.cur'), pointer;
+}
+
+/* ---------- 默认 ---------- */
+html, body {
+  cursor: var(--cursor-default);
+}
+
+/* ---------- 可点击元素 ---------- */
+a,
+button,
+[role="button"],
+summary,
+label,
+.card,
+.section-card,
+.friend-card,
+.project-btn,
+.project-dropdown > button,
+.theme-toggle,
+.github-fab,
+.protection-badge,
+.bg-view-fab,
+.contact-btn,
+.readme-action,
+.readme-close,
+.bg-viewer-close,
+.bg-viewer-save {
+  cursor: var(--cursor-pointer);
+}
+
+/* =========================================================
+   移动端 / 触摸设备：不要自定义光标
+   ========================================================= */
+@media (hover: none), (pointer: coarse) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"],
+  [contenteditable="true"],
+  .card,
+  .section-card,
+  .friend-card,
+  .project-btn,
+  .theme-toggle,
+  .github-fab,
+  .protection-badge,
+  .bg-view-fab,
+  .contact-btn,
+  .readme-action,
+  .readme-close,
+  .bg-viewer-close,
+  .bg-viewer-save {
+    cursor: auto !important;
+  }
+}

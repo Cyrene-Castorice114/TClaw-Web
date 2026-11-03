@@ -77,7 +77,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 
   font-size: 19px;
   font-weight: 600;
@@ -85,6 +86,61 @@
   text-shadow:
     0 2px 24px rgba(0,0,0,.6),
     0 0 40px rgba(167,139,250,.3);
+}
+
+.loading-head-main b {
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.l-dim {
+  color: rgba(255,255,255,.45);
+  font-weight: 500;
+}
+
+/* ---------- 已用时间 / 失败数 ---------- */
+.loading-elapsed {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,.55);
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.loading-fail-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f87171;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(248,113,113,.1);
+  text-shadow: none;
+  white-space: nowrap;
+}
+.loading-fail-count.hidden { display: none; }
+
+/* ---------- 进度条 ---------- */
+.loading-progress {
+  width: 100%;
+  max-width: 380px;
+  height: 3px;
+  margin-top: 10px;
+  background: rgba(255,255,255,.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loading-progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+  border-radius: 999px;
+  transition: width .35s cubic-bezier(.22,1,.36,1);
 }
 
 /* ---------- 动态三点 ---------- */
@@ -112,8 +168,8 @@
 
 /* ---------- 打勾 ---------- */
 .loading-check {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 .loading-check circle {
@@ -128,6 +184,14 @@
 }
 @keyframes checkCircle { to { stroke-dashoffset: 0; } }
 @keyframes checkMark   { to { stroke-dashoffset: 0; } }
+
+/* ---------- 打叉 ---------- */
+.loading-cross {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: .85;
+}
 
 /* ---------- 感叹号 ---------- */
 .loading-exclaim {
@@ -144,7 +208,6 @@
   font-weight: 900;
   line-height: 1;
   box-shadow: 0 0 20px rgba(251,191,36,.5);
-  animation: exclaimPop .55s cubic-bezier(.22,1.6,.36,1);
 }
 @keyframes exclaimPop {
   0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
@@ -184,11 +247,11 @@
   transform: rotate(180deg);
 }
 
-/* ---------- 任务列表（默认折叠） ---------- */
+/* ---------- 任务列表 ---------- */
 .loading-task-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 
   max-height: 0;
   overflow: hidden;
@@ -204,29 +267,89 @@
   max-height: 60vh;
   overflow-y: auto;
   opacity: 1;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .loading-task {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 8px;
-  font-size: 14.5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
   font-weight: 600;
   color: rgba(255,255,255,.85);
   text-shadow:
     0 2px 18px rgba(0,0,0,.6),
     0 0 30px rgba(167,139,250,.25);
-  transition: color .3s, opacity .3s;
+  transition: color .3s, opacity .3s, background .3s;
   animation: taskFadeIn .3s ease;
+  min-width: 0;
+}
+
+.loading-task-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.loading-task-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.loading-task-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loading-task-url {
+  font-size: 10.5px;
+  font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+  font-weight: 400;
+  color: rgba(255,255,255,.38);
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0;
+}
+
+.loading-task-time {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255,255,255,.5);
+  text-shadow: none;
+  min-width: 38px;
+  text-align: right;
 }
 
 .loading-task.task-done {
-  color: rgba(255,255,255,.5);
+  color: rgba(255,255,255,.55);
 }
-.loading-task.task-done span {
-  color: rgba(255,255,255,.65);
+.loading-task.task-done .loading-task-url {
+  color: rgba(255,255,255,.28);
+}
+
+.loading-task.task-fail {
+  background: rgba(248,113,113,.06);
+}
+.loading-task.task-fail .loading-task-name {
+  color: rgba(248,113,113,.9);
+}
+.loading-task.task-fail .loading-task-url {
+  color: rgba(248,113,113,.5);
 }
 
 @keyframes taskFadeIn {
@@ -254,13 +377,33 @@
   }
 
   .loading-check   { width: 18px; height: 18px; }
+  .loading-cross   { width: 18px; height: 18px; }
   .loading-exclaim { width: 22px; height: 22px; font-size: 15px; }
   .loading-dots span { width: 6px; height: 6px; }
 
-  .loading-task {
-    font-size: 13px;
-    gap: 8px;
+  .loading-elapsed {
+    font-size: 11px;
+    padding: 1px 7px;
   }
+  .loading-fail-count {
+    font-size: 10.5px;
+    padding: 1px 7px;
+  }
+
+  .loading-progress {
+    max-width: 100%;
+    margin-top: 8px;
+  }
+
+  .loading-task {
+    font-size: 12.5px;
+    gap: 8px;
+    padding: 5px 8px;
+  }
+  .loading-task-icon { width: 18px; height: 18px; }
+  .loading-task-name { font-size: 12.5px; }
+  .loading-task-url  { font-size: 10px; }
+  .loading-task-time { font-size: 10.5px; min-width: 34px; }
 
   .loading-toggle {
     width: 26px;
@@ -281,12 +424,47 @@ html[data-theme="light"] .loading-head-main {
   color: #1a1d2e;
   text-shadow: 0 2px 20px rgba(255,255,255,.8), 0 0 30px rgba(167,139,250,.2);
 }
+html[data-theme="light"] .loading-head-main b { color: #1a1d2e; }
+html[data-theme="light"] .l-dim { color: rgba(26,29,46,.45); }
+
+html[data-theme="light"] .loading-elapsed {
+  color: rgba(26,29,46,.6);
+  background: rgba(0,0,0,.05);
+}
+html[data-theme="light"] .loading-fail-count {
+  color: #dc2626;
+  background: rgba(220,38,38,.08);
+}
+
+html[data-theme="light"] .loading-progress {
+  background: rgba(0,0,0,.08);
+}
+
 html[data-theme="light"] .loading-task {
   color: rgba(26,29,46,.85);
   text-shadow: 0 2px 20px rgba(255,255,255,.8);
 }
-html[data-theme="light"] .loading-task.task-done { color: rgba(26,29,46,.5); }
-html[data-theme="light"] .loading-task.task-done span { color: rgba(26,29,46,.6); }
+html[data-theme="light"] .loading-task.task-done {
+  color: rgba(26,29,46,.5);
+}
+html[data-theme="light"] .loading-task-url {
+  color: rgba(26,29,46,.42);
+  text-shadow: none;
+}
+html[data-theme="light"] .loading-task.task-done .loading-task-url {
+  color: rgba(26,29,46,.3);
+}
+html[data-theme="light"] .loading-task-time {
+  color: rgba(26,29,46,.5);
+  text-shadow: none;
+}
+html[data-theme="light"] .loading-task.task-fail {
+  background: rgba(220,38,38,.06);
+}
+html[data-theme="light"] .loading-task.task-fail .loading-task-name {
+  color: #dc2626;
+}
+
 html[data-theme="light"] .loading-toggle {
   border-color: rgba(0,0,0,.1);
   background: rgba(0,0,0,.04);
@@ -300,8 +478,9 @@ html[data-theme="light"] .loading-toggle:hover {
 
 /* ---------- 减少动效 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .loading-screen, #loadingDetail, .loading-task-list { transition: none; }
+  .loading-screen, #loadingDetail, .loading-task-list,
+  .loading-progress-fill { transition: none; }
   .loading-dots span, .loading-check circle, .loading-check path,
-  .loading-exclaim, .loading-task, .loading-toggle svg { animation: none; }
+  .loading-task, .loading-toggle svg { animation: none; }
   .loading-check circle, .loading-check path { stroke-dashoffset: 0; }
 }
