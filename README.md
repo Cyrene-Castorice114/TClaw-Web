@@ -315,7 +315,7 @@ const DONATE = {
 };
 ```
 
-[!TIPS] 二维码建议正方形、白底、≥ 400×400，放在 assets/donate/ 下。
+[TIP] 二维码建议正方形、白底、≥ 400×400，放在 assets/donate/ 下。
 
 ---
 
