@@ -1,8 +1,3 @@
-/* =========================================================
-   右侧额外栏目
-   ========================================================= */
-
-/* ---------- 容器 ---------- */
 .sections {
   display: flex;
   flex-direction: column;
@@ -39,9 +34,6 @@
   color: rgba(255,255,255,.42);
 }
 
-/* =========================================================
-   卡片型 cards
-   ========================================================= */
 .section-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -136,9 +128,6 @@
   text-overflow: ellipsis;
 }
 
-/* =========================================================
-   标签型 tags
-   ========================================================= */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -171,9 +160,6 @@
     0 10px 22px -10px rgba(0,0,0,.6);
 }
 
-/* =========================================================
-   时间线 timeline
-   ========================================================= */
 .timeline {
   display: flex;
   flex-direction: column;
@@ -233,9 +219,6 @@
   word-break: break-word;
 }
 
-/* =========================================================
-   列表型 list
-   ========================================================= */
 .section-list {
   display: flex;
   flex-direction: column;
@@ -269,9 +252,6 @@
   flex-shrink: 0;
 }
 
-/* =========================================================
-   友情链接 friends（长条）
-   ========================================================= */
 .friends {
   display: flex;
   flex-direction: column;
@@ -415,9 +395,6 @@
   transform: translateX(3px);
 }
 
-/* =========================================================
-   项目型 projects（开源项目）
-   ========================================================= */
 .projects {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -514,7 +491,6 @@
   flex: 1;
 }
 
-/* ---------- 项目按钮 ---------- */
 .project-actions {
   display: flex;
   flex-wrap: wrap;
@@ -665,9 +641,6 @@
   height: 10px;
 }
 
-/* =========================================================
-   README 弹窗（Markdown 阅读器）
-   ========================================================= */
 .readme-modal {
   position: fixed;
   inset: 0;
@@ -699,14 +672,12 @@
   -webkit-backdrop-filter: blur(28px) saturate(160%);
 }
 
-/* 仅用于测量：临时可见但完全透明 */
 .readme-modal.measuring {
   visibility: visible;
   opacity: 0;
   pointer-events: none;
 }
 
-/* ---------- 弹窗面板：从"按钮方向"轻轻展开 ---------- */
 .readme-panel {
   position: relative;
   width: min(820px, 100%);
@@ -726,7 +697,6 @@
     inset 0 1px 0 rgba(255,255,255,.18),
     0 30px 80px -20px rgba(0,0,0,.9);
 
-  /* ★ 从"按钮方向"偏移一小段 + 略微缩小 + 透明 */
   --tx: 0px;
   --ty: 0px;
   transform: translate(var(--tx), var(--ty)) scale(0.9);
@@ -743,7 +713,6 @@
   opacity: 1;
 }
 
-/* 内容延迟淡入，避免缩放时内容变形太明显 */
 .readme-header,
 .readme-body {
   opacity: 0;
@@ -810,7 +779,6 @@
   color: #fff;
 }
 
-/* ---------- Markdown 正文 ---------- */
 .readme-body {
   flex: 1;
   overflow-y: auto;
@@ -969,7 +937,6 @@
   vertical-align: middle;
 }
 
-/* ---------- 加载 / 空 / 错误状态 ---------- */
 .readme-loading {
   display: flex;
   flex-direction: column;
@@ -1044,12 +1011,149 @@
   word-break: break-word;
 }
 
-/* =========================================================
-   手机端：防偏移 + 自动换行 + 性能优化
-   ========================================================= */
-@media (max-width: 900px) {
+.donate-board {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  min-width: 0;
 
-  /* ---------- 防止右侧偏移 ---------- */
+  background: linear-gradient(155deg,
+              rgba(255,255,255,.10),
+              rgba(255,255,255,.035));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    0 4px 16px -8px rgba(0,0,0,.4);
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+
+.donate-board .section-head {
+  padding: 0;
+  margin: 0;
+}
+
+.donate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.donate-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+
+  background: linear-gradient(155deg,
+              rgba(255,255,255,.10),
+              rgba(255,255,255,.035));
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+  transition:
+    transform .35s cubic-bezier(.22,1,.36,1),
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+  min-width: 0;
+}
+
+.donate-card-qr {
+  cursor: default;
+}
+
+.donate-card-link:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(155deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+  border-color: rgba(255,255,255,.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 16px 32px -14px rgba(0,0,0,.6),
+    0 0 24px -8px rgba(var(--brand-rgb, 167 139 250), .55);
+}
+
+.donate-qr {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.donate-qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.donate-link-icon {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  transition: background .3s, border-color .3s;
+}
+
+.donate-link-icon img {
+  width: 40%;
+  height: 40%;
+  object-fit: contain;
+}
+
+.donate-link-fallback {
+  font-size: 40px;
+  font-weight: 700;
+  color: rgba(255,255,255,.55);
+}
+
+.donate-card-link:hover .donate-link-icon {
+  background: rgba(var(--brand-rgb, 167 139 250), .18);
+  border-color: rgba(var(--brand-rgb, 167 139 250), .4);
+}
+
+.donate-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.donate-card-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.donate-card-desc {
+  font-size: 11.5px;
+  color: rgba(255,255,255,.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
   .sections,
   .section,
   .section-head,
@@ -1061,7 +1165,9 @@
   .timeline,
   .section-list,
   .friend-card,
-  .project-card {
+  .project-card,
+  .donate-board,
+  .donate-card {
     min-width: 0;
     max-width: 100%;
   }
@@ -1078,7 +1184,6 @@
     width: 100%;
   }
 
-  /* 手机端：单列 + 不用等高 */
   .projects {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
@@ -1088,14 +1193,15 @@
     height: auto;
   }
 
-  /* ---------- 文字自动换行 ---------- */
   .section-card-name,
   .section-card-desc,
   .friend-name,
   .friend-desc,
   .project-name,
   .project-desc,
-  .timeline-text {
+  .timeline-text,
+  .donate-card-name,
+  .donate-card-desc {
     white-space: normal;
     overflow: visible;
     text-overflow: clip;
@@ -1105,13 +1211,11 @@
     max-width: 100%;
   }
 
-  /* 友情链接文字区域可换行 */
   .friend-body {
     min-width: 0;
     flex: 1 1 auto;
   }
 
-  /* 友情链接按钮只留箭头 */
   .friend-action {
     padding: 6px 8px;
     min-width: 0;
@@ -1119,7 +1223,6 @@
   }
   .friend-action .action-text { display: none; }
 
-  /* 项目按钮紧凑 */
   .project-actions { gap: 6px; }
   .project-btn {
     padding: 0 10px 0 4px;
@@ -1127,13 +1230,11 @@
     min-width: 0;
   }
 
-  /* 手机端按钮不强制平分 */
   .project-actions .project-btn,
   .project-actions .project-dropdown {
     flex: 0 1 auto !important;
   }
 
-  /* 时间线：日期和文本竖排 */
   .timeline-item {
     flex-direction: column;
     gap: 2px;
@@ -1141,19 +1242,20 @@
   }
   .timeline-date { width: auto; }
 
-  /* ---------- 性能优化 ---------- */
   .section-card,
   .friend-card,
   .project-card,
   .project-btn,
-  .tag {
+  .tag,
+  .donate-card {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
   .friend-card:hover,
   .section-card:hover,
-  .project-card:hover {
+  .project-card:hover,
+  .donate-card-link:hover {
     transform: none;
   }
 
@@ -1164,7 +1266,6 @@
     background: rgba(20, 22, 32, .98);
   }
 
-  /* 手机端：弹窗背景不用模糊，面板扩散动画简化 */
   .readme-modal {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -1185,7 +1286,6 @@
     transform: translate(0, 0) scale(1);
   }
 
-  /* ---------- README 弹窗手机适配 ---------- */
   .readme-modal { padding: 14px 10px; }
   .readme-header { padding: 12px 14px; }
   .readme-title  { font-size: 13px; }
@@ -1194,4 +1294,58 @@
   .readme-body h2 { font-size: 17px; }
   .readme-body h3 { font-size: 15px; }
   .readme-body pre { padding: 12px; font-size: 12px; }
+
+  .donate-board {
+    padding: 16px;
+    border-radius: 18px;
+    gap: 12px;
+  }
+  .donate-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .donate-card {
+    padding: 10px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+  .donate-qr {
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .donate-card-name { font-size: 12.5px; }
+  .donate-card-desc { font-size: 10.5px; }
+  .donate-link-fallback { font-size: 32px; }
 }
+
+html[data-theme="light"] .donate-board {
+  background: linear-gradient(155deg,
+              rgba(255,255,255,.72),
+              rgba(255,255,255,.48));
+  border-color: rgba(0,0,0,.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 4px 16px -8px rgba(0,0,0,.08);
+}
+
+html[data-theme="light"] .donate-card {
+  background: linear-gradient(155deg,
+              rgba(255,255,255,.7),
+              rgba(255,255,255,.45));
+  border-color: rgba(0,0,0,.07);
+}
+
+html[data-theme="light"] .donate-card-link:hover {
+  background: linear-gradient(155deg,
+              rgba(255,255,255,.85),
+              rgba(255,255,255,.6));
+  border-color: rgba(0,0,0,.12);
+}
+
+html[data-theme="light"] .donate-card-name { color: #1a1d2e; }
+html[data-theme="light"] .donate-card-desc { color: rgba(26,29,46,.5); }
+html[data-theme="light"] .donate-link-icon {
+  background: rgba(0,0,0,.04);
+  border-color: rgba(0,0,0,.06);
+}
+html[data-theme="light"] .donate-link-fallback { color: rgba(26,29,46,.55); }
