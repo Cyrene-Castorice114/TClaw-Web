@@ -289,6 +289,34 @@ const CONFIG = {
 };
 ```
 
+### 捐赠板块 · Donate
+
+```js
+const DONATE = {
+  title: '请猫猫吃小鱼干',
+  subtitle: '...',
+  items: [
+    {
+      name: '微信支付',
+      qr: 'assets/donate/wechat.png',
+      color: '07c160',
+    },
+    {
+      name: '支付宝',
+      qr: 'assets/donate/alipay.png',
+      color: '1677ff',
+    },
+    {
+      name: '爱发电',
+      url: 'https://afdian.com/a/tclaw',
+      color: '946ce6',
+    },
+  ],
+};
+```
+
+[!TIP]二维码建议正方形、白底、≥ 400×400，放在 assets/donate/ 下。
+
 ---
 
 ## 💾 缓存策略 · Cache Strategy
@@ -373,6 +401,16 @@ python bump-version.py
 
 ---
 
+## 🔐 离开提醒 · Exit Reminder
+
+点击站外链接时，会弹出确认面板并显示完整目标地址（已去除查询参数与 hash）。
+
+- 站内链接、mailto:、tel:、#锚点 不拦截
+- 带 `download` 属性的链接不拦截
+- 带 `data-no-warning` 属性的链接不拦截
+
+---
+
 ## 🎁 彩蛋与特效 · Easter Eggs
 
 | 特效 | 触发方式 |
@@ -421,16 +459,6 @@ python bump-version.py
 2. favicon.im 抓不到时会返回「F」占位图 —— 已通过候选链排序缓解。
 3. loliapi 免费 API 偶尔抽风 —— 已通过超时 + 重试 + 本地兜底保证可用。
 4. 背景图 blob 保存受 CORS 限制 —— 无法获取 blob 时禁用保存，仅能右键另存。
-
----
-
-## 🛠 技术栈 · Tech Stack
-
-- HTML5 / CSS3 / JavaScript (ES6+) —— 无框架，纯原生
-- [marked](https://github.com/markedjs/marked) —— Markdown 渲染（本地化）
-- Canvas 2D —— 粒子特效渲染
-- Cache API —— 背景图 blob 缓存
-- Fetch API —— 原生浏览器 API
 
 ---
 
