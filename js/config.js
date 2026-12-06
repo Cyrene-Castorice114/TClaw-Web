@@ -83,13 +83,13 @@ const DONATE = {
   items: [
     {
       name: '微信支付',
-      desc: '扫一扫请猫猫吃小鱼干',
+      desc: '扫一扫请猫猫吃小鱼干喵awa',
       qr:   'assets/donate/wechat.png',
       color: '07c160',
     },
     {
       name: '支付宝',
-      desc: '扫一扫投喂小鱼干',
+      desc: '扫一扫投喂小鱼干捏alipay',
       qr:   'assets/donate/alipay.png',
       color: '1677ff',
     },
