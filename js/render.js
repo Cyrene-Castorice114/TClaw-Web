@@ -1,8 +1,3 @@
-/* =========================================================
-   render.js —— 卡片 + 栏目渲染
-   ========================================================= */
-
-/* ---------- 个人信息 ---------- */
 (function renderProfile() {
   const avatarEl = document.getElementById('avatarImg');
   avatarEl.src = PROFILE.avatar;
@@ -18,7 +13,6 @@
 document.getElementById('panelTitle').textContent    = PANEL.title;
 document.getElementById('panelSubtitle').textContent = PANEL.subtitle;
 
-/* ---------- 主卡片网格 ---------- */
 const grid  = document.getElementById('grid');
 const badge = document.getElementById('count');
 const iconQueue = [];
@@ -82,7 +76,6 @@ grid.addEventListener('pointermove', (e) => {
   card.style.setProperty('--my', (e.clientY - r.top)  + 'px');
 });
 
-/* ---------- 栏目渲染入口 ---------- */
 function renderSection(section, iconQueueRef) {
   const wrap = document.createElement('section');
   wrap.className = 'section';
@@ -122,7 +115,6 @@ function renderSection(section, iconQueueRef) {
   return wrap;
 }
 
-/* ---------- cards ---------- */
 function renderSectionCards(section, container, iconQueueRef) {
   const gridEl = document.createElement('div');
   gridEl.className = 'section-cards';
@@ -176,7 +168,6 @@ function renderSectionCards(section, container, iconQueueRef) {
   container.appendChild(gridEl);
 }
 
-/* ---------- projects ---------- */
 function renderSectionProjects(section, container) {
   const gridEl = document.createElement('div');
   gridEl.className = 'projects';
@@ -304,7 +295,6 @@ function renderSectionProjects(section, container) {
       txt.textContent = '文档';
       btn.appendChild(txt);
 
-      /* ★ 把按钮元素传给 openReadme，用于计算扩散方向 */
       btn.addEventListener('click', (e) => {
         openReadme(item.name, item.readme, e.currentTarget);
       });
@@ -318,7 +308,6 @@ function renderSectionProjects(section, container) {
   container.appendChild(gridEl);
 }
 
-/* ---------- friends ---------- */
 function renderSectionFriends(section, container, iconQueueRef) {
   const wrap = document.createElement('div');
   wrap.className = 'friends';
@@ -380,7 +369,6 @@ function renderSectionFriends(section, container, iconQueueRef) {
   container.appendChild(wrap);
 }
 
-/* ---------- tags ---------- */
 function renderSectionTags(section, container) {
   const wrap = document.createElement('div');
   wrap.className = 'tags';
@@ -395,7 +383,6 @@ function renderSectionTags(section, container) {
   container.appendChild(wrap);
 }
 
-/* ---------- timeline ---------- */
 function renderSectionTimeline(section, container) {
   const wrap = document.createElement('div');
   wrap.className = 'timeline';
@@ -420,7 +407,6 @@ function renderSectionTimeline(section, container) {
   container.appendChild(wrap);
 }
 
-/* ---------- list ---------- */
 function renderSectionList(section, container) {
   const wrap = document.createElement('div');
   wrap.className = 'section-list';
@@ -438,7 +424,6 @@ function renderSectionList(section, container) {
   container.appendChild(wrap);
 }
 
-/* ---------- 渲染所有栏目 ---------- */
 const sectionsEl = document.getElementById('sections');
 if (sectionsEl && typeof SECTIONS !== 'undefined') {
   SECTIONS.forEach(sec => {
@@ -446,3 +431,123 @@ if (sectionsEl && typeof SECTIONS !== 'undefined') {
     sectionsEl.appendChild(el);
   });
 }
+
+(function renderDonateBoard() {
+  if (typeof DONATE === 'undefined' || !DONATE || !sectionsEl) return;
+
+  const board = document.createElement('section');
+  board.className = 'donate-board';
+
+  const head = document.createElement('div');
+  head.className = 'section-head';
+
+  const title = document.createElement('h3');
+  title.className = 'section-title';
+  title.textContent = DONATE.title || '支持猫猫';
+  head.appendChild(title);
+
+  if (DONATE.subtitle) {
+    const sub = document.createElement('p');
+    sub.className = 'section-sub';
+    sub.textContent = DONATE.subtitle;
+    head.appendChild(sub);
+  }
+
+  board.appendChild(head);
+
+  const gridEl = document.createElement('div');
+  gridEl.className = 'donate-grid';
+
+  (DONATE.items || []).forEach(item => {
+    if (!item || (!item.qr && !item.url)) return;
+
+    const rgb = hexToRgb(item.color || 'a78bfa');
+
+    if (item.qr) {
+      const card = document.createElement('div');
+      card.className = 'donate-card donate-card-qr';
+      card.style.setProperty('--brand-rgb', rgb);
+      card.setAttribute('aria-label', item.name || '捐赠');
+
+      const qrWrap = document.createElement('div');
+      qrWrap.className = 'donate-qr';
+      const img = document.createElement('img');
+      img.alt = (item.name || '') + ' 二维码';
+      img.src = item.qr;
+      img.loading = 'lazy';
+      qrWrap.appendChild(img);
+      card.appendChild(qrWrap);
+
+      const body = document.createElement('div');
+      body.className = 'donate-card-body';
+
+      const name = document.createElement('div');
+      name.className = 'donate-card-name';
+      name.textContent = item.name || '';
+      body.appendChild(name);
+
+      if (item.desc) {
+        const desc = document.createElement('div');
+        desc.className = 'donate-card-desc';
+        desc.textContent = item.desc;
+        body.appendChild(desc);
+      }
+
+      card.appendChild(body);
+      gridEl.appendChild(card);
+    } else {
+      const card = document.createElement('a');
+      card.className = 'donate-card donate-card-link';
+      card.style.setProperty('--brand-rgb', rgb);
+      card.href   = item.url;
+      card.target = '_blank';
+      card.rel    = 'noopener noreferrer';
+      card.setAttribute('aria-label', item.name || '捐赠');
+
+      const iconWrap = document.createElement('div');
+      iconWrap.className = 'donate-link-icon';
+
+      const fallback = () => {
+        const span = document.createElement('span');
+        span.className = 'donate-link-fallback';
+        span.textContent = (item.name || '?').charAt(0);
+        iconWrap.appendChild(span);
+      };
+
+      let domain = '';
+      try { domain = new URL(item.url).hostname; } catch (e) {}
+      if (domain) {
+        const img = document.createElement('img');
+        img.alt = item.name || '';
+        img.src = `https://favicon.im/${domain}`;
+        img.onerror = () => { img.remove(); fallback(); };
+        iconWrap.appendChild(img);
+      } else {
+        fallback();
+      }
+
+      card.appendChild(iconWrap);
+
+      const body = document.createElement('div');
+      body.className = 'donate-card-body';
+
+      const name = document.createElement('div');
+      name.className = 'donate-card-name';
+      name.textContent = item.name || '';
+      body.appendChild(name);
+
+      if (item.desc) {
+        const desc = document.createElement('div');
+        desc.className = 'donate-card-desc';
+        desc.textContent = item.desc;
+        body.appendChild(desc);
+      }
+
+      card.appendChild(body);
+      gridEl.appendChild(card);
+    }
+  });
+
+  board.appendChild(gridEl);
+  sectionsEl.appendChild(board);
+})();
